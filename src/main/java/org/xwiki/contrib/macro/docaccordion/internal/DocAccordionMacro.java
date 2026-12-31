@@ -256,7 +256,7 @@ public class DocAccordionMacro extends AbstractMacro<DocAccordionMacroParameters
 
         // Exclude class templates, WebPreferences and hidden pages
         String excludeQuery = xclassReference != null ? " AND doc.name NOT LIKE '%Template'" : "";
-        excludeQuery = excludeQuery + " AND doc.name <> 'WebPreferences' AND doc.hidden=0";
+        excludeQuery = excludeQuery + " AND doc.name <> 'WebPreferences' AND doc.hidden=false";
         excludeQuery = excludeQuery + ((xclassReference == null && parameters.getIgnoreSpaceWebHomePage())
             ? " AND doc.fullName<>:webHome" : "");
         hql.append(excludeQuery);
